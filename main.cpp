@@ -55,12 +55,6 @@ private:
 			<< "|\n"
 			<< "  +-------------------------------+\n\n";
 	}
-
-public:
-	ElectronicOven() : lamp(LAMP_OFF), door(DOOR_CLOSED), power(POWER_OFF), timeLeft(0) {
-		std::cout << "Печь инициализирована. \nНачальное состояние: дверь закрыта, лампа выключена.\n\n";
-	}
-
 	void pressButton() {
 		if (door == DOOR_OPEN)
 			std::cout << "Нет эффекта — дверь открыта.\n";
@@ -75,7 +69,6 @@ public:
 			std::cout << "Начало приготовления. Время: 60 сек.\n";
 		}
 	}
-
 	void toggleDoor() {
 		if (door == DOOR_CLOSED)
 			onDoorOpen();
@@ -93,7 +86,10 @@ public:
 		else if (power == POWER_ON)
 			std::cout << "Осталось: " << timeLeft << " сек.\n";
 	}
-
+public:
+	ElectronicOven() : lamp(LAMP_OFF), door(DOOR_CLOSED), power(POWER_OFF), timeLeft(-1) {
+		std::cout << "Печь инициализирована. \nНачальное состояние: дверь закрыта, лампа выключена.\n\n";
+	}
 	void run() {
 		std::cout << "Команды:\n"
 			<< "b — нажать кнопку\n"
